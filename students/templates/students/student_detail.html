@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ student.name }}</h1>
+  <p>Email: {{ student.email }}</p>
+  <p>Age: {{ student.age }}</p>
+
+  <h3>Enrolled Courses</h3>
+  {% if courses %}
+    <ul>
+      {% for course in courses %}
+        <li>{{ course.title }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>This student is not enrolled in any courses.</p>
+  {% endif %}
+
+  <p>
+    <a href="{% url 'students:student_edit' student.pk %}">Edit</a> |
+    <a href="{% url 'students:student_delete' student.pk %}">Delete</a>
+  </p>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+  <h1>Students</h1>
+
+  <form method="get">
+    {{ search_form.q.label_tag }} <input name="q" value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+  </form>
+
+  <ul>
+    {% for student in students %}
+      <li>
+        <a href="{% url 'students:student_detail' student.pk %}">{{ student.name }}</a>
+        — {{ student.email }}
+      </li>
+    {% empty %}
+      <li>No students found.</li>
+    {% endfor %}
+  </ul>
+
+  {% if is_paginated %}
+    <div>
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Prev</a>{% endif %}
+      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
